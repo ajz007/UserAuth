@@ -1,12 +1,14 @@
 package com.scaler.capstone.userauth.auth;
 
-import com.scaler.capstone.userauth.model.User;
-import org.springframework.data.util.Pair;
+import com.scaler.capstone.userauth.dto.LoginResponseDto;
+import com.scaler.capstone.userauth.dto.UserDto;
+import com.scaler.capstone.userauth.login.dtos.LoginRequestDto;
+import com.scaler.capstone.userauth.login.dtos.SignupRequestDto;
 
 public interface IAuthService {
-    User signup(String email, String password);
+    UserDto signup(SignupRequestDto signupRequestDto);
 
-    Pair<User,String> login(String email, String password);
+    LoginResponseDto login(LoginRequestDto loginRequestDto);
 
-    Boolean validateToken(String token,Long userId);
+    UserDto getCurrentUser(String email);
 }

@@ -15,12 +15,15 @@ import java.util.Date;
 @Getter
 @Entity
 @Table(name = "users", uniqueConstraints = {
-        @UniqueConstraint(name = "uk_user_email", columnNames = "email_id")
+        @UniqueConstraint(name = "uk_user_email", columnNames = "email")
 })
 public class User extends BaseModel {
 
-    @Column(name = "email_id", nullable = false, unique = true)
-    private String emailId;
+    @Column(nullable = false)
+    private String fullName;
+
+    @Column(nullable = false, unique = true)
+    private String email;
 
     @Column(nullable = false)
     private String password;
