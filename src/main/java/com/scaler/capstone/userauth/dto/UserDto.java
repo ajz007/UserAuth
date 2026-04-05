@@ -1,13 +1,24 @@
 package com.scaler.capstone.userauth.dto;
 
 import com.scaler.capstone.userauth.model.Role;
-import lombok.Getter;
-import lombok.Setter;
+import com.scaler.capstone.userauth.model.User;
+import lombok.Builder;
+import lombok.Value;
 
-@Setter
-@Getter
+@Value
+@Builder
 public class UserDto {
-    private Long id;
-    private String emailId;
-    private Role role;
+    Long id;
+    String fullName;
+    String email;
+    Role role;
+
+    public static UserDto from(User user) {
+        return UserDto.builder()
+                .id(user.getId())
+                .fullName(user.getFullName())
+                .email(user.getEmail())
+                .role(user.getRole())
+                .build();
+    }
 }
