@@ -18,12 +18,31 @@ import java.io.IOException;
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
+    private static final String[] PUBLIC_PATH_PREFIXES = {
+            "/auth/signup",
+            "/auth/login",
+            "/v3/api-docs",
+            "/swagger-ui",
+            "/swagger-ui.html"
+    };
+
     private final JwtService jwtService;
     private final CustomUserDetailsService customUserDetailsService;
 
     public JwtAuthenticationFilter(JwtService jwtService, CustomUserDetailsService customUserDetailsService) {
         this.jwtService = jwtService;
         this.customUserDetailsService = customUserDetailsService;
+    }
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String servletPath = request.getServletPath();
+        for (String publicPathPrefix : PUBLIC_PATH_PREFIXES) {
+            if (servletPath.startsWith(publicPathPrefix)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
