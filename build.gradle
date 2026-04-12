@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '3.4.4'
     id 'io.spring.dependency-management' version '1.1.7'
+    id 'jacoco'
 }
 
 group = 'com.scaler.capstone'
@@ -22,6 +23,18 @@ configurations {
 repositories {
     mavenCentral()
 }
+
+def jacocoExcludes = [
+        '**/*Application.class',
+        '**/config/**',
+        '**/dto/**',
+        '**/login/dtos/**',
+        '**/model/**',
+        '**/repository/**',
+        '**/security/**',
+        '**/exceptions/**',
+        '**/auth/IAuthService.class'
+]
 
 dependencies {
     implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
@@ -44,4 +57,42 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    finalizedBy jacocoTestReport, jacocoTestCoverageVerification
+}
+
+jacoco {
+    toolVersion = '0.8.12'
+}
+
+jacocoTestReport {
+    dependsOn test
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: jacocoExcludes)
+        }))
+    }
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+jacocoTestCoverageVerification {
+    dependsOn test
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: jacocoExcludes)
+        }))
+    }
+    violationRules {
+        rule {
+            limit {
+                minimum = 0.80
+            }
+        }
+    }
+}
+
+check {
+    dependsOn jacocoTestCoverageVerification
 }
