@@ -11,12 +11,12 @@ import lombok.Data;
 public class SignupRequestDto {
 
     @NotBlank(message = "Full name is required")
-    @Schema(description = "Full name of the user", example = "Ajit Shukla")
+    @Schema(description = "Full name of the user", example = "New User")
     private String fullName;
 
     @NotBlank(message = "Email is required")
     @Email(message = "Email must be valid")
-    @Schema(description = "Unique email address", example = "ajit@example.com")
+    @Schema(description = "Unique email address", example = "new.user@example.com")
     private String email;
 
     @NotBlank(message = "Password is required")

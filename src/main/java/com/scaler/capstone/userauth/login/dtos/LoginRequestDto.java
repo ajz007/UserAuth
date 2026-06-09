@@ -11,7 +11,7 @@ public class LoginRequestDto {
 
     @NotBlank(message = "Email is required")
     @Email(message = "Email must be valid")
-    @Schema(description = "Registered email address", example = "ajit@example.com")
+    @Schema(description = "Registered email address", example = "demo@example.com")
     private String email;
 
     @NotBlank(message = "Password is required")
